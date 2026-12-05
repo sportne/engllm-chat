@@ -12,7 +12,6 @@ from engllm_chat.domain.errors import LLMError
 from engllm_chat.domain.models import ChatMessage
 from engllm_chat.llm.base import ChatToolDefinition
 
-
 _FinalKind = Literal["final_response"]
 _ToolKind = Literal["tool_request"]
 
