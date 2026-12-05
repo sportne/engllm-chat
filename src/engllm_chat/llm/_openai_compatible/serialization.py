@@ -12,6 +12,9 @@ from engllm_chat.domain.errors import LLMError
 from engllm_chat.domain.models import ChatMessage
 from engllm_chat.llm.base import ChatToolDefinition
 
+_FinalKind = Literal["final_response"]
+_ToolKind = Literal["tool_request"]
+
 
 def _serialize_chat_message(message: ChatMessage) -> dict[str, object]:
     if message.role == "tool":
@@ -57,7 +60,7 @@ def _build_chat_turn_action_model(
 ) -> type[BaseModel]:
     final_action_model = create_model(
         f"{response_model.__name__}FinalAction",
-        kind=(Literal["final_response"], "final_response"),
+        kind=(_FinalKind, "final_response"),
         response=(response_model, ...),
     )
 
@@ -69,7 +72,7 @@ def _build_chat_turn_action_model(
 
         tool_action_model = create_model(
             f"{response_model.__name__}ToolAction",
-            kind=(Literal["tool_request"], "tool_request"),
+            kind=(_ToolKind, "tool_request"),
             tool_name=(str, Field(pattern=tool_name_pattern)),
             arguments=(dict[str, object], Field(default_factory=dict)),
         )
